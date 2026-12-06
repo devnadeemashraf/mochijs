@@ -1,6 +1,6 @@
 {
   "name": "@mochi/typegen",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Fast incremental workspace symbol indexer generating strongly typed @mochi/workspace references",
   "license": "MIT",
   "type": "module",
