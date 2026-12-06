@@ -6,7 +6,18 @@ on:
       - 'v*'
   release:
     types: [published]
+  workflow_call:
+    inputs:
+      tag:
+        description: 'Release tag to build and attach assets for'
+        required: false
+        type: string
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Optional existing Git tag (vX.Y.Z) to attach release assets to'
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -23,6 +34,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -88,9 +101,10 @@ jobs:
             packages/vscode-extension/*.vsix
 
       - name: Publish Release Assets to GitHub Releases
-        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release'
+        if: startsWith(inputs.tag || '', 'v') || startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
           generate_release_notes: true
           files: |
             packages/desktop/release-win/Mochi-Studio-Setup-*-win-x64.exe
