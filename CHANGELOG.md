@@ -4,6 +4,14 @@ All notable changes to **MochiJS** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1](https://github.com/devnadeemashraf/mochijs/compare/v0.1.0...v0.1.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **ci:** chain Release Please to Windows Studio release build ([093c7d1](https://github.com/devnadeemashraf/mochijs/commit/093c7d1d6dadfe305531cca184c14d67c1a1e96f))
+* **cli:** canonicalize Windows 8.3 short paths and note early development ([1aacdad](https://github.com/devnadeemashraf/mochijs/commit/1aacdadcf9b3370e111928feea269c02b22bb5b6))
+
 ## [Unreleased]
 
 ### Added

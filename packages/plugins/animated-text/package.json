@@ -1,6 +1,6 @@
 {
   "name": "@community/mochi-animated-text",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Community MochiJS plugin for wave, typewriter, bounce, rainbow, and shake animated text on canvas and HUD overlays",
   "license": "MIT",
   "type": "module",

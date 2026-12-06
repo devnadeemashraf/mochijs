@@ -1,6 +1,6 @@
 {
   "name": "mochijs-monorepo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "MochiJS — Declarative, AI-native 2D/2.5D web game engine monorepo",
   "license": "MIT",

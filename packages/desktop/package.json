@@ -1,6 +1,6 @@
 {
   "name": "@mochi/desktop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Mochi Studio Native Desktop Shell (Windows x64 binary, Windows installer, and bundled mochi CLI)",
   "license": "MIT",
   "type": "module",

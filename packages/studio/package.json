@@ -1,6 +1,6 @@
 {
   "name": "@mochi/studio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Mochi Studio — Portable visual game engine workspace, launcher, live preview runner, VS Code bridge, and release packager",
   "license": "MIT",
   "type": "module",
