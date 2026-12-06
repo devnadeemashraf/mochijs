@@ -1,3 +1,19 @@
 {
-  "buildPath": "code"
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "sfmono-regular",
+        "createdAt": "2026-12-06T13:55:43.165Z"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inherit\">step 1 frame</button>",
+        "createdAt": "2026-12-06T13:55:43.314Z"
+      }
+    ]
+  }
 }

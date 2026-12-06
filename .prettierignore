@@ -9,6 +9,7 @@
 **/.impeccable/hook.cache.json
 **/.impeccable/config.local.json
 pnpm-lock.yaml
+CHANGELOG.md
 *.vsix
 .tmp-e2e/**
 

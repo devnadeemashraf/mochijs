@@ -143,10 +143,10 @@ export async function scaffoldProject(options: ScaffoldOptions): Promise<Scaffol
     devDependencies: {
       '@mochi/cli': localSpecs['@mochi/cli'] ?? '^0.1.0',
       '@mochi/eslint-plugin': localSpecs['@mochi/eslint-plugin'] ?? '^0.1.0',
-      eslint: '^9.26.0',
-      typescript: '^5.8.3',
-      'typescript-eslint': '^8.32.1',
-      vite: '^6.3.5',
+      eslint: '^10.16.0',
+      typescript: '^6.0.3',
+      'typescript-eslint': '^8.74.0',
+      vite: '^8.4.1',
     },
   };
 

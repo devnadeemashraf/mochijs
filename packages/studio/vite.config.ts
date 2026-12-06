@@ -6,9 +6,11 @@ const studioRoot = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   root: studioRoot,
-  esbuild: {
-    jsx: 'automatic',
-    jsxImportSource: 'react',
+  oxc: {
+    jsx: {
+      runtime: 'automatic',
+      importSource: 'react',
+    },
   },
   build: {
     outDir: resolve(studioRoot, 'dist/web'),

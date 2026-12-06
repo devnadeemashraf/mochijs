@@ -21,7 +21,7 @@ export function resolveCanonicalPath(targetPath: string): string {
     current = parent;
   }
 
-  let canonicalBase = current;
+  let canonicalBase: string;
   try {
     canonicalBase = realpathSync.native(current);
   } catch {
@@ -51,10 +51,12 @@ export function createMochiVitePlugin(rootDir: string): Plugin {
             '@mochi/workspace': workspaceTsPath,
           },
         },
-        esbuild: {
-          jsx: 'automatic',
-          jsxImportSource: 'mochijs',
-          jsxDev: env.mode === 'development',
+        oxc: {
+          jsx: {
+            runtime: 'automatic',
+            importSource: 'mochijs',
+            development: env.mode === 'development',
+          },
         },
         optimizeDeps: {
           exclude: ['@mochi/workspace'],

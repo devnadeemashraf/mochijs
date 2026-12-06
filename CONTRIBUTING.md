@@ -4,7 +4,7 @@ Thank you for contributing to **MochiJS**! Whether you are fixing a bug, adding 
 
 ## Prerequisites
 
-- **Node.js** `>= 22.0.0` (tested on Node 22 & 24)
+- **Node.js** `>= 22.13.0` (tested on Node 22 & 24)
 - **pnpm** `>= 10.0.0` (`corepack enable` or `npm i -g pnpm`)
 - **VS Code** (recommended with ESLint & Prettier extensions)
 - **Gortex CLI** _(optional, recommended for fast code-graph exploration)_: see [docs/ai-workflow.md](./docs/ai-workflow.md)

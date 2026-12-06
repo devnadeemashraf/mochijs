@@ -127,7 +127,7 @@ export function attachDevToolsOverlay(
       return `<button data-tab="${id}" style="background:${active ? '#38bdf8' : 'rgba(30,41,59,0.9)'};color:${active ? '#0f172a' : '#cbd5e1'};border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:11px;font-family:inherit;font-weight:600">${label}</button>`;
     };
 
-    let bodyHtml = '';
+    let bodyHtml: string;
     if (activeTab === 'overview') {
       bodyHtml = `
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">

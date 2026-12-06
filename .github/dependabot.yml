@@ -3,23 +3,25 @@ updates:
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
-      interval: 'weekly'
-    open-pull-requests-limit: 10
+      interval: 'monthly'
+    open-pull-requests-limit: 4
     ignore:
-      # tsup's rollup-plugin-dts requires TypeScript <7 until upstream migration completes
+      # typescript-eslint (<6.1.0 peerDep) and tsup's rollup-plugin-dts require TypeScript <6.1
       - dependency-name: 'typescript'
-        versions: ['>= 7.0.0']
+        versions: ['>= 6.1.0']
+      # CI matrix and engines align runtime node APIs cleanly with Node 22 LTS types
+      - dependency-name: '@types/node'
+        versions: ['>= 23.0.0']
     groups:
-      tooling-and-types:
+      all-npm-dependencies:
         patterns:
-          - '@types/*'
-          - 'eslint*'
-          - 'prettier'
-          - 'typescript*'
-          - 'vitest'
-          - 'tsup'
+          - '*'
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
-      interval: 'weekly'
-    open-pull-requests-limit: 5
+      interval: 'monthly'
+    open-pull-requests-limit: 2
+    groups:
+      github-actions:
+        patterns:
+          - '*'
