@@ -1,0 +1,16 @@
+{
+  "name": "@community/mochi-animated-text",
+  "version": "0.1.0",
+  "displayName": "Animated Text",
+  "description": "Community text-animation plugin supporting wave, typewriter, bounce, rainbow, and shake effects for MochiJS worlds and HUDs.",
+  "tier": "community",
+  "engineVersion": "^0.1.0",
+  "permissions": ["ui:overlay", "runtime:hooks"],
+  "author": "Mochi Community Contributors",
+  "repository": "https://github.com/mochijs/mochi-js/tree/main/packages/plugins/animated-text",
+  "keywords": ["text", "animation", "wave", "typewriter", "ui", "hud"],
+  "exports": {
+    "client": "./dist/index.js",
+    "llmsDoc": "./docs/llms.txt"
+  }
+}

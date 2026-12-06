@@ -1,0 +1,101 @@
+name: Release (Windows Installer, OTA Delta & VSIX)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows-release:
+    name: Verify & Package Windows Studio, CLI, OTA & VSIX
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies (including Electron binary)
+        run: pnpm install --frozen-lockfile
+
+      - name: Package VS Code Extension (.vsix)
+        run: node scripts/package-vsix.mjs
+
+      - name: Run full verification gate
+        run: pnpm verify
+
+      - name: Package Mochi Studio Windows Installer, Portable Zip & OTA Delta
+        run: pnpm package:win
+
+      - name: Smoke-test Windows Installer, Mochi Studio.exe, mochi.exe CLI & Uninstaller
+        shell: pwsh
+        run: |
+          $setup = (Get-ChildItem packages/desktop/release-win/Mochi-Studio-Setup-*-win-x64.exe | Select-Object -First 1).FullName
+          $installDir = Join-Path $env:RUNNER_TEMP "mochi-install-verify"
+          & $setup /S "/D=$installDir" /NOPATH /NOSHORTCUTS /SKIPVSCODE
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & (Join-Path $installDir "Mochi Studio.exe") --smoke-test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & (Join-Path $installDir "bin\mochi.exe") --help
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & (Join-Path $installDir "Uninstall-MochiStudio.exe") /S
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Generate Release Checksums (SHA256SUMS.txt)
+        shell: pwsh
+        run: |
+          $files = @(
+            Get-ChildItem packages/desktop/release-win/Mochi-Studio-Setup-*-win-x64.exe
+            Get-ChildItem packages/desktop/release-win/Mochi-Studio-*-win-x64-portable.zip
+            Get-ChildItem packages/desktop/release-win/Mochi-Studio-Delta-*-win-x64.zip
+            Get-ChildItem packages/desktop/release-win/mochi-ota-manifest.json
+            Get-ChildItem packages/vscode-extension/*.vsix
+          )
+          $lines = foreach ($f in $files) {
+            $hash = (Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLower()
+            "$hash  $($f.Name)"
+          }
+          Set-Content -Path packages/desktop/release-win/SHA256SUMS.txt -Value $lines -Encoding UTF8
+
+      - name: Upload Windows Release Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: mochijs-windows-x64
+          path: |
+            packages/desktop/release-win/Mochi-Studio-Setup-*-win-x64.exe
+            packages/desktop/release-win/Mochi-Studio-*-win-x64-portable.zip
+            packages/desktop/release-win/Mochi-Studio-Delta-*-win-x64.zip
+            packages/desktop/release-win/mochi-ota-manifest.json
+            packages/desktop/release-win/SHA256SUMS.txt
+            packages/vscode-extension/*.vsix
+
+      - name: Publish Release Assets to GitHub Releases
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            packages/desktop/release-win/Mochi-Studio-Setup-*-win-x64.exe
+            packages/desktop/release-win/Mochi-Studio-*-win-x64-portable.zip
+            packages/desktop/release-win/Mochi-Studio-Delta-*-win-x64.zip
+            packages/desktop/release-win/mochi-ota-manifest.json
+            packages/desktop/release-win/SHA256SUMS.txt
+            packages/vscode-extension/*.vsix

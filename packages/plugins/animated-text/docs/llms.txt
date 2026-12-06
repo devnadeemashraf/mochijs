@@ -1,0 +1,20 @@
+# @community/mochi-animated-text
+
+Community plugin providing 60 FPS signal-driven animated text for MochiJS (`<World>` canvas and `<Hud>` overlays).
+
+## Usage
+```tsx
+import { AnimatedText, animatedTextPlugin } from '@community/mochi-animated-text';
+
+// 1. Register animatedTextPlugin in mochi.config.ts
+// 2. Render anywhere inside <World> or <Hud>:
+<AnimatedText text="Hello, Mochi!" effect="wave" speed={4} amplitude={6} x={0} y={-90} />
+```
+
+## Props
+- `text`: string to animate
+- `effect`: `'wave' | 'typewriter' | 'bounce' | 'rainbow' | 'shake'`
+- `speed`: animation speed multiplier (default `4`)
+- `amplitude`: vertical/jitter distance in px (default `8`)
+- `color`: base hex color (default `'#f8fafc'`)
+- `fontSize`: font size in px (default `22`)

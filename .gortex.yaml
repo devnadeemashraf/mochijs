@@ -1,0 +1,14 @@
+workspace: mochi-js
+project: mochijs-monorepo
+
+exclude:
+  - 'node_modules/**'
+  - '**/dist/**'
+  - '**/dist-win/**'
+  - '**/release-win/**'
+  - '**/.mochi/**'
+  - '**/.gortex/**'
+  - '**/.impeccable/mocks/**'
+  - '**/.impeccable/review/**'
+  - '**/.tmp-e2e/**'
+  - '**/*.vsix'

@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose a new engine capability, template, or DX improvement
+title: '[Feat]: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Use Case
+      description: Describe the game-dev workflow or DX friction you want solved.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Interface & Seam
+      description: How should developers use this declaratively in TSX or CLI?
+    validations:
+      required: true

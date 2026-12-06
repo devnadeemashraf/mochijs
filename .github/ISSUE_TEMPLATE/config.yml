@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the MochiJS Handbook
+    url: https://github.com/devnadeemashraf/mochijs/blob/main/HANDBOOK.md
+    about: Tutorials, How-To guides, explanations, and JSX/CLI references.
+  - name: Support & Troubleshooting Guide
+    url: https://github.com/devnadeemashraf/mochijs/blob/main/SUPPORT.md
+    about: Run `mochi doctor` and check common DevTools diagnostics before opening an issue.
+  - name: Report a Security Vulnerability
+    url: https://github.com/devnadeemashraf/mochijs/blob/main/SECURITY.md
+    about: Report vulnerabilities privately — do not post security issues in public tickets.

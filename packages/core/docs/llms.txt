@@ -1,0 +1,65 @@
+# MochiJS v0.1.0 — AI Quick Reference (`llms.txt`)
+
+MochiJS is a TypeScript-first declarative 2D/2.5D web game engine with a zero-stall JSX reconciler and reactive `Signal`s.
+
+## Core Rules (Read First)
+1. **Structural vs Transient State**: Never call `useState` setters inside `useFrame(...)`. Store per-frame positions, timers, and animations in `useSignal(initial)` (`x.value += speed * dt`).
+2. **JSX Config**: `tsconfig.json` uses `"jsx": "react-jsx"` and `"jsxImportSource": "mochijs"`.
+3. **Workspace Refs**: Import strongly typed assets/scenes from `@mochi/workspace` (generated into `.mochi/workspace.ts` by `mochi typegen`).
+
+## Golden 8-Directional Movement Pattern (`normalizeInputAxes`)
+```tsx
+import {
+  AudioSource, Camera2D, Entity, Environment, Hud, PointLight, ShaderPass,
+  Sprite, World, normalizeInputAxes, useFrame, useInput, useSignal,
+} from 'mochijs';
+import { Audio, Sprites } from '@mochi/workspace';
+
+function Player() {
+  const x = useSignal(0);
+  const y = useSignal(0);
+  const input = useInput();
+
+  useFrame((dt) => {
+    const rawX = input.getAxis('ArrowLeft', 'ArrowRight');
+    const rawY = input.getAxis('ArrowUp', 'ArrowDown');
+    const dir = normalizeInputAxes(rawX, rawY);
+    const speed = 190;
+    x.value += dir.x * speed * dt;
+    y.value += dir.y * speed * dt;
+  });
+
+  return (
+    <Entity id="player" x={x} y={y}>
+      <PointLight radius={140} color="#fde047" intensity={0.7} />
+      <Sprite src={'/' + Sprites.Mochi.path} width={48} height={48} />
+    </Entity>
+  );
+}
+
+export function App() {
+  return (
+    <World background="#0f172a">
+      <Camera2D x={0} y={0} zoom={1.05} />
+      <Environment ambientColor="#0b1024" ambientIntensity={0.42} bloom={0.28} vignette={0.26} />
+      <ShaderPass preset="aurora-ripple" intensity={0.25} />
+      <AudioSource src={'/' + Audio.AmbientTheme.path} loop volume={0.35} />
+      <Player />
+      <Hud>
+        <div style={{ padding: '12px', color: '#f8fafc' }}>Hello, MochiJS!</div>
+      </Hud>
+    </World>
+  );
+}
+```
+
+## CLI & Debugging Commands
+- `npx mochi studio` — launch visual Mochi Studio launcher, live game preview, VS Code bridge & release packager
+- `npx create-mochi-app my-game --template blank` — scaffold bare-minimum Hello World workspace
+- `npx create-mochi-app my-rpg --template grid-4dir` — Pokemon-style 4-dir tile movement + lighting, CRT shader, WAV audio & Menu HUD
+- `npx create-mochi-app my-arpg --template 8dir` — smooth 8-dir normalized movement + lighting, aurora shader, WAV audio & Menu HUD
+- `npx mochi dev` — start Vite dev server + stateful HMR + live `<150ms` typegen
+- `npx mochi dev --mcp` — run local MCP JSON-RPC inspection/playtest bridge
+- `npx mochi hub search <query>` — discover community plugins
+- `npx mochi add <plugin>` — inspect permissions, install, and register a plugin
+- `npx mochi doctor` — verify Node, TypeScript, `@mochi/workspace`, and plugins

@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to **MochiJS** are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Interactive single-page Candy Pocket Console landing site (`site/`) with SEO metadata, playable Mochi stage, live JSX cartridges, Studio preview, and **Candy Pocket Console Design System** (`DESIGN.md` & `.impeccable/design.json`).
+- Automated GitHub Pages deployment workflow, Release Please SemVer automation, Dependabot updates, and community support/governance documentation.
+- Diátaxis Product Handbook (`HANDBOOK.md` and `docs/handbook/README.md`) covering tutorials, how-to guides, architecture explanations, and complete API/CLI references.
+- Gortex code-graph & boundary guard setup (`.gortex.yaml`, `.mcp.json`) plus the 10-step Frontier Engineering Workflow (`AGENTS.md`, `docs/ai-workflow.md`, `docs/architecture.md`).
+- Silent Studio CLI subprocess execution (`windowsHide: true`) with live `/api/events` SSE progress feedback in Mochi Studio UI.
+- Native OS workspace directory picker across Mochi Studio Electron shell and browser CLI mode.
+- Game-only Mochi Studio Editor (`Hierarchy` outliner, visual `Assets` previews + `<audio>` player, `Inspector` with VS Code deep-link lines), completely hiding the Launcher chrome when a project is open.
+- Windows Setup VS Code detection + one-click silent VS Code & bundled extension installation (`mochi-vscode-0.1.0.vsix`).
+- Signed SHA-256 delta OTA updater & installation junk cleaner (`OtaUpdateService` + `Mochi-Studio-Delta-*.zip` + `mochi-ota-manifest.json`).
+
+## [0.1.0] - 2026-12-06
+
+### Added
+
+- Core declarative TSX engine (`mochijs`) with custom zero-stall reconciler, `Signal`s, `WebGL2` / `Canvas2D` / `Headless` render backends, lighting/shaders, Web Audio mixer, and `F2` DevTools overlay.
+- Split starter workspaces (`blank`, `grid-4dir` Pokémon-style tile movement, `8dir` normalized directional movement) with audio, shader pass, lighting, and Menu HUD.
+- `@mochi/plugin-sdk`, `@mochi/typegen`, `@mochi/hub`, `@mochi/eslint-plugin`, `@community/mochi-animated-text`, and `mochi-vscode` extension.
+- CLI (`@mochi/cli`, `create-mochi-app`) including `mochi studio`, `mochi dev --mcp`, `mochi doctor`, and `mochi hub`.
+- Visual workspace UI (`@mochi/studio`) and native Windows x64 Electron wrapper + Setup installer + `mochi.exe` CLI shim (`@mochi/desktop`).

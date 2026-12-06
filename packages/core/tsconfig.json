@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "mochijs",
+    "rootDir": "src",
+    "outDir": "dist",
+    "paths": {
+      "mochijs": ["./src/index.ts"],
+      "mochijs/jsx-runtime": ["./src/jsx-runtime.ts"],
+      "mochijs/jsx-dev-runtime": ["./src/jsx-dev-runtime.ts"]
+    }
+  },
+  "include": ["src"]
+}

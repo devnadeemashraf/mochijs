@@ -1,0 +1,41 @@
+{
+  "name": "@mochi/studio",
+  "version": "0.1.0",
+  "description": "Mochi Studio — Portable visual game engine workspace, launcher, live preview runner, VS Code bridge, and release packager",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "dependencies": {
+    "@mochi/hub": "workspace:*",
+    "@mochi/plugin-sdk": "workspace:*",
+    "@mochi/typegen": "workspace:*"
+  },
+  "scripts": {
+    "build": "pnpm build:server && pnpm build:web",
+    "build:server": "tsup src/index.ts --format esm --dts --clean",
+    "build:web": "vite build",
+    "typecheck": "tsc --noEmit",
+    "dev": "vite"
+  },
+  "devDependencies": {
+    "@radix-ui/themes": "^3.3.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^6.4.6"
+  }
+}

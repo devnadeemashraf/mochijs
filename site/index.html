@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MochiJS — Know React? Build Real 2D &amp; 2.5D Web Games</title>
+    <meta
+      name="description"
+      content="MochiJS is the TypeScript-first 2D and 2.5D web game engine where JSX scenes, lock-free 60 FPS Signals, WebGL2 CRT/bloom shaders, Mochi Studio, and VS Code turn React skills into playable games."
+    />
+    <meta
+      name="keywords"
+      content="MochiJS, React game engine, TypeScript 2D game engine, WebGL2 game framework, JSX game engine, indie web games, Mochi Studio"
+    />
+    <meta name="theme-color" content="#be123c" />
+    <link rel="canonical" href="https://devnadeemashraf.github.io/mochijs/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://devnadeemashraf.github.io/mochijs/" />
+    <meta property="og:title" content="MochiJS: Know React? Congrats, You're a Game Dev." />
+    <meta
+      property="og:description"
+      content="Write 2D and 2.5D games in declarative TSX with 60 FPS lock-free Signals, WebGL2 shaders, Pokémon-style tile movement, Mochi Studio, and VS Code typegen."
+    />
+    <meta property="og:image" content="https://devnadeemashraf.github.io/mochijs/og-card.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MochiJS: The React-Powered 2D/2.5D Web Game Engine" />
+    <meta
+      name="twitter:description"
+      content="Declarative JSX scene graphs paired with 60 FPS Signals, Studio Game Editor, and TypeScript IntelliSense."
+    />
+    <meta name="twitter:image" content="https://devnadeemashraf.github.io/mochijs/og-card.png" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "MochiJS",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web, Windows",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://devnadeemashraf.github.io/mochijs/",
+        "codeRepository": "https://github.com/devnadeemashraf/mochijs",
+        "programmingLanguage": "TypeScript",
+        "description": "TypeScript-first declarative 2D and 2.5D web game engine with a zero-stall Signal runtime, Mochi Studio visual editor, and VS Code tooling."
+      }
+    </script>
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand-link" href="#top" aria-label="MochiJS home">
+          <svg class="brand-mascot" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <radialGradient id="navMochiGrad" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#fdf2f8" />
+                <stop offset="70%" stop-color="#fbcfe8" />
+                <stop offset="100%" stop-color="#f472b6" />
+              </radialGradient>
+            </defs>
+            <path
+              d="M12 38c0-14 9-24 20-24s20 10 20 24c0 9-8 14-20 14S12 47 12 38z"
+              fill="url(#navMochiGrad)"
+              stroke="#171126"
+              stroke-width="2.5"
+            />
+            <circle cx="24" cy="34" r="3" fill="#171126" />
+            <circle cx="40" cy="34" r="3" fill="#171126" />
+            <circle cx="23" cy="33" r="1" fill="#ffffff" />
+            <circle cx="39" cy="33" r="1" fill="#ffffff" />
+            <circle cx="19" cy="38" r="2.6" fill="#e11d48" opacity="0.55" />
+            <circle cx="45" cy="38" r="2.6" fill="#e11d48" opacity="0.55" />
+            <path
+              d="M28 40q4 3 8 0"
+              stroke="#171126"
+              stroke-width="2.2"
+              fill="none"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>MochiJS</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary sections">
+          <a href="#workbench">Play Cartridges</a>
+          <a href="#studio-vscode">Studio &amp; VS Code</a>
+          <a href="#origin">Origin &amp; Templates</a>
+          <a
+            href="https://github.com/devnadeemashraf/mochijs/blob/main/HANDBOOK.md"
+            target="_blank"
+            rel="noopener"
+            >Handbook</a
+          >
+        </nav>
+
+        <div class="topbar-actions">
+          <a
+            class="btn btn-primary btn-compact"
+            href="https://github.com/devnadeemashraf/mochijs"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z"
+              />
+            </svg>
+            Star on GitHub
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- First Viewport: Candy Pocket Console -->
+      <section class="hero-section" id="top">
+        <div class="container hero-grid">
+          <div>
+            <h1 class="hero-title">
+              Know React? Congrats, you're a <span class="candy-word">game dev.</span>
+            </h1>
+            <p class="hero-lead">
+              Compose worlds, lights, audio, and pixel heroes in plain TSX. Lock-free
+              <code>Signal</code>s drive 60 FPS motion with zero virtual-DOM stalls. No new language
+              to learn: creativity is the limit.
+            </p>
+
+            <div class="hero-cta-row">
+              <a
+                class="btn btn-primary"
+                href="https://github.com/devnadeemashraf/mochijs"
+                target="_blank"
+                rel="noopener"
+                id="hero-star-cta"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z"
+                  />
+                </svg>
+                Star us on GitHub
+              </a>
+
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/devnadeemashraf/mochijs/releases"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Get Mochi Studio
+              </a>
+            </div>
+
+            <button
+              type="button"
+              class="cli-copy-btn"
+              id="hero-cli-copy"
+              aria-label="Copy npx create-mochi-app command"
+            >
+              <span class="cli-cmd-text"
+                >$ npx create-mochi-app my-game
+                <span class="nowrap-arg">--template grid-4dir</span></span
+              >
+              <span class="cli-copy-badge" id="hero-copy-badge">Copy</span>
+            </button>
+
+            <div class="quick-links-inline">
+              <a
+                href="https://github.com/devnadeemashraf/mochijs/blob/main/HANDBOOK.md"
+                target="_blank"
+                rel="noopener"
+                >Diátaxis Handbook</a
+              >
+              <a
+                href="https://github.com/devnadeemashraf/mochijs/blob/main/docs/golden-patterns.md"
+                target="_blank"
+                rel="noopener"
+                >Golden Patterns</a
+              >
+              <a
+                href="https://github.com/devnadeemashraf/mochijs/issues/new/choose"
+                target="_blank"
+                rel="noopener"
+                >Submit a Plugin</a
+              >
+            </div>
+          </div>
+
+          <!-- Playable Candy Pocket Console -->
+          <div class="pocket-console" aria-label="Interactive MochiJS mini-game console">
+            <span class="console-sticker" aria-hidden="true">Playable TSX Demo</span>
+            <div class="console-top-strip">
+              <div class="console-label">
+                <span class="led-dot" aria-hidden="true"></span>
+                <span>POCKET STAGE · GRAB CANDY STARS</span>
+              </div>
+              <div class="signal-counters" id="signal-telemetry">
+                <span id="sig-stars" class="star-counter">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true">
+                    <path
+                      d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z"
+                    />
+                  </svg>
+                  <span id="sig-star-count">0</span>
+                </span>
+                <span id="sig-fps">60 FPS</span>
+              </div>
+            </div>
+
+            <div class="console-screen-frame">
+              <canvas
+                id="hero-game-canvas"
+                width="640"
+                height="400"
+                tabindex="0"
+                aria-label="Playable MochiJS demo canvas: move Mochi with WASD or keys, collect stars, and press Space to bounce"
+              ></canvas>
+              <div class="canvas-hud-overlay">
+                <span id="hud-jsx-line">&lt;Mochi x={320} y={210} /&gt;</span>
+                <span id="hud-shader-state">CRT ON · GLOW ON</span>
+              </div>
+            </div>
+
+            <div class="console-controls">
+              <div class="dpad-cross" role="group" aria-label="Console movement D-pad">
+                <button type="button" class="hw-key dpad-up" data-move="up" aria-label="Move Up">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="18 15 12 9 6 15" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="hw-key dpad-left"
+                  data-move="left"
+                  aria-label="Move Left"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
+                </button>
+                <span class="dpad-center" aria-hidden="true"></span>
+                <button
+                  type="button"
+                  class="hw-key dpad-right"
+                  data-move="right"
+                  aria-label="Move Right"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="hw-key dpad-down"
+                  data-move="down"
+                  aria-label="Move Down"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="console-action-rack">
+                <button
+                  type="button"
+                  class="hw-key hw-key-jump"
+                  id="btn-jump"
+                  aria-label="Bounce Mochi and burst candy sparkles"
+                >
+                  BOUNCE [SPACE]
+                </button>
+
+                <div class="switch-rack" role="group" aria-label="Live shader and sound toggles">
+                  <button type="button" class="hw-switch" id="sw-crt" aria-pressed="true">
+                    <span class="switch-pip"></span>CRT
+                  </button>
+                  <button type="button" class="hw-switch" id="sw-glow" aria-pressed="true">
+                    <span class="switch-pip"></span>GLOW
+                  </button>
+                  <button type="button" class="hw-switch" id="sw-wave" aria-pressed="true">
+                    <span class="switch-pip"></span>WAVE
+                  </button>
+                  <button type="button" class="hw-switch" id="sw-sfx" aria-pressed="false">
+                    <span class="switch-pip"></span>SFX
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="console-bottom-bar" aria-hidden="true">
+              <span class="console-model-plate">MOCHI POCKET · REV 1.0</span>
+              <div class="speaker-grille">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Interactive Switchable Cartridge Workbench -->
+      <section class="section-band" id="workbench">
+        <div class="container">
+          <h2 class="section-heading">Snap in a cartridge. Edit live game props.</h2>
+          <p class="section-intro">
+            Scenes mount declaratively once. Everything moving at 60 FPS reads lock-free
+            <code>Signal</code>s, so React clarity never fights frame timing.
+          </p>
+
+          <div class="workbench-deck">
+            <div class="cartridge-rack" role="tablist" aria-label="MochiJS game cartridges">
+              <button
+                type="button"
+                class="cartridge-tab"
+                role="tab"
+                aria-selected="true"
+                data-cart="signals"
+              >
+                <span class="cartridge-title">Signals + useFrame</span>
+                <span class="cartridge-desc">60 FPS motion without tree re-renders</span>
+              </button>
+              <button
+                type="button"
+                class="cartridge-tab"
+                role="tab"
+                aria-selected="false"
+                data-cart="grid"
+              >
+                <span class="cartridge-title">Pokémon-Tight Tile Grid</span>
+                <span class="cartridge-desc">Turn-in-place delay + held continuous walk</span>
+              </button>
+              <button
+                type="button"
+                class="cartridge-tab"
+                role="tab"
+                aria-selected="false"
+                data-cart="plugin"
+              >
+                <span class="cartridge-title">Mochi Hub AnimatedText</span>
+                <span class="cartridge-desc">One-command plugins with typed llms.txt docs</span>
+              </button>
+            </div>
+
+            <div class="workbench-stage">
+              <pre class="code-plate" id="cartridge-code"></pre>
+
+              <div class="toy-inspector">
+                <div class="toy-control-group">
+                  <label for="speed-slider">
+                    <span>signal.speed</span>
+                    <span id="speed-val">180 px/s</span>
+                  </label>
+                  <input
+                    id="speed-slider"
+                    class="toy-slider"
+                    type="range"
+                    min="60"
+                    max="360"
+                    value="180"
+                  />
+                </div>
+
+                <div class="wave-stage-box" id="wave-playground" aria-live="polite">
+                  MOCHI LIVE!
+                </div>
+
+                <div class="toy-control-group">
+                  <label for="wave-text-input">
+                    <span>&lt;AnimatedText text="..." /&gt;</span>
+                  </label>
+                  <input
+                    id="wave-text-input"
+                    class="wave-text-field"
+                    type="text"
+                    value="MOCHI LIVE!"
+                    maxlength="24"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Studio x VS Code Workflow -->
+      <section class="section-band" id="studio-vscode">
+        <div class="container">
+          <h2 class="section-heading">Supervise the game in Studio. Write code in VS Code.</h2>
+          <p class="section-intro">
+            Mochi Studio behaves like a focused game editor (Play, Scene Hierarchy, Audio and Sprite
+            Assets, Mochi Hub, Release Checks, OTA Updates), and launches VS Code straight to any
+            node line when you want code.
+          </p>
+
+          <div class="studio-window">
+            <div class="studio-windowbar">
+              <div class="window-dots" aria-hidden="true">
+                <span style="background: #e11d48"></span>
+                <span style="background: #fbbf24"></span>
+                <span style="background: #22c55e"></span>
+              </div>
+              <span>Mochi Studio · Scene Hierarchy</span>
+            </div>
+            <div class="studio-diorama">
+              <div>
+                <p class="hierarchy-label">Scene Hierarchy: click a node to inspect</p>
+                <div class="node-list" role="listbox" aria-label="Sample game hierarchy">
+                  <button type="button" class="node-pill" aria-selected="true" data-node="camera">
+                    <span>&lt;Camera2D&gt;</span>
+                    <span>MainScene.tsx:124</span>
+                  </button>
+                  <button type="button" class="node-pill" aria-selected="false" data-node="shader">
+                    <span>&lt;ShaderPass preset="crt-retro"&gt;</span>
+                    <span>MainScene.tsx:127</span>
+                  </button>
+                  <button type="button" class="node-pill" aria-selected="false" data-node="light">
+                    <span>&lt;PointLight color="#fbbf24"&gt;</span>
+                    <span>MainScene.tsx:147</span>
+                  </button>
+                  <button type="button" class="node-pill" aria-selected="false" data-node="audio">
+                    <span>&lt;AudioSource AmbientTheme&gt;</span>
+                    <span>MainScene.tsx:131</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="inspector-pane">
+                <div class="inspector-header">
+                  <strong
+                    id="insp-title"
+                    style="font-family: var(--font-display); font-size: 1.35rem"
+                    >Camera2D</strong
+                  >
+                  <span id="insp-loc" class="inspector-loc">src/scenes/MainScene.tsx:L124</span>
+                </div>
+                <div id="insp-props"></div>
+                <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px">
+                  <button type="button" class="btn btn-primary btn-compact" id="btn-vscode-sim">
+                    Open Node in VS Code
+                  </button>
+                  <span
+                    id="vscode-sim-status"
+                    style="
+                      font-family: var(--font-mono);
+                      font-size: 0.8rem;
+                      color: #93c5fd;
+                      align-self: center;
+                    "
+                  ></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Origin Story + Starter World Picker -->
+      <section class="section-band" id="origin">
+        <div class="container origin-split">
+          <div class="origin-editorial">
+            <h2 style="font-size: 2.15rem; margin-bottom: 16px">
+              How a React experiment got out of hand
+            </h2>
+            <p>
+              MochiJS started purely to understand <strong>how React works under the hood</strong>:
+              how trees reconcile, why re-renders drop frames at 60 Hz, and how hooks coordinate
+              state cleanly.
+            </p>
+            <p>
+              Once custom elements mounted into a WebGL2 &amp; Canvas2D loop instead of the DOM,
+              lock-free <code>Signal</code>s turned it into something dangerously fun: a real engine
+              where every React instinct works out of the box.
+            </p>
+            <p>
+              No C#, no hidden binary scene graphs, and full TypeScript autocomplete via
+              <code>@mochi/typegen</code> plus <code>mochi dev --mcp</code> and bundled
+              <code>llms.txt</code> specs for AI tools.
+            </p>
+            <div class="pipeline-strip" aria-label="Engine execution pipeline">
+              <span class="pipe-chip">TSX Scene (Mounts Once)</span>
+              <span class="pipe-arrow" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </span>
+              <span class="pipe-chip pipe-chip-signal">Signal&lt;T&gt;</span>
+              <span class="pipe-arrow" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </span>
+              <span class="pipe-chip">60 FPS RenderBackend</span>
+            </div>
+          </div>
+
+          <div class="template-box">
+            <h3 style="font-size: 1.55rem; margin-bottom: 8px">Pick your starter world</h3>
+            <p style="margin: 0 0 18px; color: var(--berry-muted); font-size: 0.96rem">
+              Every template compiles cleanly, includes <code>F2</code> DevTools, and runs right
+              away.
+            </p>
+
+            <div class="tpl-tabs" role="tablist" aria-label="Starter templates">
+              <button type="button" class="tpl-tab" aria-selected="false" data-tpl="blank">
+                blank
+              </button>
+              <button type="button" class="tpl-tab" aria-selected="true" data-tpl="grid-4dir">
+                grid-4dir
+              </button>
+              <button type="button" class="tpl-tab" aria-selected="false" data-tpl="8dir">
+                8dir
+              </button>
+            </div>
+
+            <p id="tpl-summary" style="margin: 0 0 18px; min-height: 48px; color: var(--berry-ink)">
+              Pokémon-style tile movement with turn delay, CRT shader, warm lantern light,
+              <code>.wav</code> audio &amp; Menu&nbsp;HUD.
+            </p>
+
+            <button type="button" class="cli-copy-btn" id="tpl-copy-btn" style="width: 100%">
+              <span class="cli-cmd-text" id="tpl-cmd-text"
+                >$ npx create-mochi-app my-rpg
+                <span class="nowrap-arg">--template grid-4dir</span></span
+              >
+              <span class="cli-copy-badge" id="tpl-copy-badge">Copy</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Finale CTA -->
+      <section class="finale-section">
+        <div class="container">
+          <div class="finale-card">
+            <svg class="finale-mascot-peek" viewBox="0 0 96 72" aria-hidden="true">
+              <path
+                d="M16 70c0-32 14-50 32-50s32 18 32 50z"
+                fill="#fbcfe8"
+                stroke="#171126"
+                stroke-width="3.5"
+              />
+              <circle cx="36" cy="46" r="4" fill="#171126" />
+              <circle cx="60" cy="46" r="4" fill="#171126" />
+              <circle cx="35" cy="44" r="1.4" fill="#ffffff" />
+              <circle cx="59" cy="44" r="1.4" fill="#ffffff" />
+              <ellipse cx="27" cy="53" rx="4.5" ry="2.8" fill="#e11d48" opacity="0.55" />
+              <ellipse cx="69" cy="53" rx="4.5" ry="2.8" fill="#e11d48" opacity="0.55" />
+              <path
+                d="M42 54q6 5 12 0"
+                stroke="#171126"
+                stroke-width="2.8"
+                fill="none"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div>
+              <h2>Press Start on your next game.</h2>
+              <p>
+                Open-source MIT TypeScript engine, visual Studio workspace, Windows installer, and
+                Diátaxis Handbook ready on GitHub.
+              </p>
+            </div>
+
+            <div class="finale-actions">
+              <a
+                class="btn btn-dark"
+                href="https://github.com/devnadeemashraf/mochijs"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z"
+                  />
+                </svg>
+                Star devnadeemashraf/mochijs
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/devnadeemashraf/mochijs/blob/main/HANDBOOK.md"
+                target="_blank"
+                rel="noopener"
+              >
+                Open Handbook
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <span>MochiJS · MIT Open Source · Built around React mental models</span>
+        <div class="footer-links">
+          <a href="https://github.com/devnadeemashraf/mochijs" target="_blank" rel="noopener"
+            >GitHub</a
+          >
+          <a
+            href="https://github.com/devnadeemashraf/mochijs/releases"
+            target="_blank"
+            rel="noopener"
+            >Releases</a
+          >
+          <a
+            href="https://github.com/devnadeemashraf/mochijs/blob/main/HANDBOOK.md"
+            target="_blank"
+            rel="noopener"
+            >Handbook</a
+          >
+          <a
+            href="https://github.com/devnadeemashraf/mochijs/blob/main/CONTRIBUTING.md"
+            target="_blank"
+            rel="noopener"
+            >Contributing</a
+          >
+          <a
+            href="https://github.com/devnadeemashraf/mochijs/blob/main/SECURITY.md"
+            target="_blank"
+            rel="noopener"
+            >Security</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script defer src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+name: Bug Report
+description: Report a bug in MochiJS runtime, CLI, typegen, or VS Code extension
+title: '[Bug]: '
+labels: ['bug', 'triage']
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Include any MOCHI_* error codes, DiagnosticsBus output, or reproduction repo.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction Steps
+      value: |
+        1. Scaffold with `npx create-mochi-app repro --template blank`
+        2. Run `...`
+        3. Observe error:
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: '`npx mochi doctor` Output'
+      render: shell
+    validations:
+      required: false

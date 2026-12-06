@@ -1,0 +1,46 @@
+# MochiJS v0.1.0 — Full API & Golden Patterns Reference (`llms-full.txt`)
+
+## Components (`mochijs`)
+- `<World background?: MaybeSignal<string> tileSize?: number initialScene?: string>`
+- `<Scene name: string>` — mounts children only when active in parent `<World>`.
+- `<Camera2D x?: MaybeSignal<number> y?: MaybeSignal<number> zoom?: MaybeSignal<number>>`
+- `<Entity id?: string x?: MaybeSignal<number> y?: MaybeSignal<number> rotation?: MaybeSignal<number> scale?: MaybeSignal<number>>`
+- `<Rect x? y? width? height? color? alpha? rotation? zIndex? />`
+- `<Circle x? y? radius? color? alpha? zIndex? />`
+- `<Sprite src x? y? width? height? tint? alpha? rotation? zIndex? />`
+- `<Text text x? y? color? fontSize? fontFamily? align? alpha? zIndex? />`
+- `<Environment ambientColor? ambientIntensity? bloom? vignette? />` — configures world ambient tint, bloom intensity, and edge vignette.
+- `<PointLight x? y? radius? color? intensity? flicker? />` — dynamic radial point light (inherits parent `<Entity>` position in WebGL2 & Canvas2D).
+- `<ShaderPass preset?: 'none' | 'diorama-glow' | 'crt-retro' | 'aurora-ripple' intensity?: MaybeSignal<number> />` — full-screen post-processing pass.
+- `<AudioSource src: string loop?: boolean volume?: number playing?: boolean />` — declarative looping background audio track backed by `AudioAdapter`.
+- `<Hud>` — renders HTML/CSS overlay children above canvas; accepts `Signal<string | number>` text nodes directly (set `pointerEvents: 'auto'` on clickable Menu buttons).
+
+## Hooks (`mochijs`)
+- `useSignal<T>(initial): Signal<T>` — zero-GC per-frame reactive value (`.value` read/write).
+- `useFrame((dt, elapsed, frameCount) => void)` — per-frame simulation callback.
+- `useInput(): InputAdapter` — `isKeyDown(code)`, `wasKeyPressed(code)`, `getAxis(neg, pos)`, `getPointer()`.
+- `useGridMovement(options?)` — Pokemon-style 4-directional tile-locked movement (`pixelX`, `pixelY`, `tileX`, `tileY`, `facing`, `isMoving`, `turnDelaySeconds`, `canEnterTile`, `onStepComplete`, `onBump`).
+- `normalizeInputAxes(dx, dy)` — normalizes diagonal vector length to `<= 1` for consistent 8-directional speed.
+- `useAudio(): AudioAdapter` — `playMusic`, `stopMusic`, `playSfx`, `setMuted`, `isMuted`, `subscribe`.
+- `useEngine(): EngineControl` — `pause`, `resume`, `isRunning`, `step`, `setGizmos`, `subscribeStatus`.
+- `useScene(): { current: string; transitionTo(sceneName: string): void }` — declarative scene switching flushed safely at frame end.
+- `useState<T>`, `useRef<T>`, `useMemo`, `useCallback`, `useEffect`, `useContext`, `useDiagnostics`.
+
+## Testing Seam (Headless Node / Vitest)
+```ts
+import { createEngine, ManualClock, HeadlessRenderBackend, VirtualInputAdapter, HeadlessOverlayAdapter } from 'mochijs';
+import { jsx } from 'mochijs/jsx-runtime';
+
+const clock = new ManualClock();
+const renderer = new HeadlessRenderBackend(320, 240);
+const input = new VirtualInputAdapter();
+const overlay = new HeadlessOverlayAdapter();
+const engine = createEngine({ clock, renderer, input, overlay });
+engine.mount(jsx(App, {}));
+input.pressKey('ArrowRight');
+clock.step(0.5);
+```
+
+## Debugging (`F2` in browser / `window.__MOCHI_DEVTOOLS__`)
+- Toggle Mochi DevTools overlay in browser with `F2` or `` ` ``.
+- Inspect live Scene Tree with source locations (`vscode://file/...`), pause/step +1 frame, toggle spatial gizmos, inspect plugins, and read structured `MOCHI_*` error hints.

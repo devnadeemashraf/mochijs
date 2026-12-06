@@ -1,0 +1,38 @@
+{
+  "name": "@community/mochi-animated-text",
+  "version": "0.1.0",
+  "description": "Community MochiJS plugin for wave, typewriter, bounce, rainbow, and shake animated text on canvas and HUD overlays",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./mochi-plugin.json": "./mochi-plugin.json",
+    "./llms.txt": "./docs/llms.txt"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "mochi-plugin.json",
+    "README.md"
+  ],
+  "dependencies": {
+    "@mochi/plugin-sdk": "workspace:*"
+  },
+  "peerDependencies": {
+    "mochijs": "^0.1.0"
+  },
+  "devDependencies": {
+    "mochijs": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean --external mochijs",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsup src/index.ts --format esm --dts --watch --external mochijs"
+  }
+}

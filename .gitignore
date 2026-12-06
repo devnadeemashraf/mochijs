@@ -1,0 +1,29 @@
+node_modules/
+dist/
+build/
+coverage/
+.mochi/
+.gortex/
+*.vsix
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db
+tmp/
+.tmp-e2e/
+.tmp-studio*
+dist-win/
+release-win/
+
+# Machine-local Claude/Gortex session settings
+.claude/settings.local.json
+
+# Impeccable runtime & scratch folders (keep DESIGN.md, .impeccable/config.json, design.json, surfaces/, live/config.json)
+.impeccable/build/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/review/
+.impeccable/decision-*.json
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+

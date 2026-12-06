@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T13:05:00Z",
+  "title": "Design System: MochiJS Client & Studio",
+  "extensions": {
+    "colorMeta": {
+      "candy-crimson": {
+        "role": "primary",
+        "displayName": "Candy Crimson",
+        "canonical": "oklch(58% 0.23 15)",
+        "tonalRamp": [
+          "oklch(24% 0.11 14)",
+          "oklch(34% 0.15 14)",
+          "oklch(44% 0.19 14)",
+          "oklch(52% 0.21 15)",
+          "oklch(58% 0.23 15)",
+          "oklch(68% 0.18 15)",
+          "oklch(82% 0.10 15)",
+          "oklch(94% 0.04 15)"
+        ]
+      },
+      "candy-raspberry": {
+        "role": "primary",
+        "displayName": "Candy Raspberry",
+        "canonical": "oklch(48% 0.19 14)",
+        "tonalRamp": [
+          "oklch(22% 0.09 14)",
+          "oklch(30% 0.13 14)",
+          "oklch(39% 0.16 14)",
+          "oklch(48% 0.19 14)",
+          "oklch(58% 0.18 14)",
+          "oklch(70% 0.14 14)",
+          "oklch(84% 0.08 14)",
+          "oklch(95% 0.03 14)"
+        ]
+      },
+      "candy-raspberry-deep": {
+        "role": "primary",
+        "displayName": "Deep Raspberry",
+        "canonical": "oklch(42% 0.17 12)",
+        "tonalRamp": [
+          "oklch(20% 0.08 12)",
+          "oklch(28% 0.12 12)",
+          "oklch(36% 0.15 12)",
+          "oklch(42% 0.17 12)",
+          "oklch(54% 0.15 12)",
+          "oklch(68% 0.12 12)",
+          "oklch(82% 0.07 12)",
+          "oklch(94% 0.02 12)"
+        ]
+      },
+      "sakura-pink": {
+        "role": "secondary",
+        "displayName": "Sakura Pink",
+        "canonical": "oklch(72% 0.17 347)",
+        "tonalRamp": [
+          "oklch(28% 0.10 347)",
+          "oklch(38% 0.13 347)",
+          "oklch(50% 0.16 347)",
+          "oklch(62% 0.17 347)",
+          "oklch(72% 0.17 347)",
+          "oklch(82% 0.12 347)",
+          "oklch(90% 0.07 347)",
+          "oklch(96% 0.03 347)"
+        ]
+      },
+      "sakura-mochi": {
+        "role": "secondary",
+        "displayName": "Sakura Mochi",
+        "canonical": "oklch(89% 0.08 345)",
+        "tonalRamp": [
+          "oklch(30% 0.05 345)",
+          "oklch(42% 0.07 345)",
+          "oklch(54% 0.08 345)",
+          "oklch(66% 0.09 345)",
+          "oklch(78% 0.09 345)",
+          "oklch(89% 0.08 345)",
+          "oklch(93% 0.05 345)",
+          "oklch(97% 0.02 345)"
+        ]
+      },
+      "sakura-mist": {
+        "role": "secondary",
+        "displayName": "Sakura Mist",
+        "canonical": "oklch(95% 0.03 348)",
+        "tonalRamp": [
+          "oklch(32% 0.03 348)",
+          "oklch(46% 0.04 348)",
+          "oklch(60% 0.05 348)",
+          "oklch(74% 0.04 348)",
+          "oklch(86% 0.04 348)",
+          "oklch(92% 0.03 348)",
+          "oklch(95% 0.03 348)",
+          "oklch(98% 0.01 348)"
+        ]
+      },
+      "porcelain-ground": {
+        "role": "neutral",
+        "displayName": "Sugar Porcelain",
+        "canonical": "oklch(98% 0.015 350)",
+        "tonalRamp": [
+          "oklch(22% 0.02 350)",
+          "oklch(36% 0.02 350)",
+          "oklch(50% 0.02 350)",
+          "oklch(66% 0.02 350)",
+          "oklch(80% 0.02 350)",
+          "oklch(90% 0.015 350)",
+          "oklch(95% 0.015 350)",
+          "oklch(98% 0.015 350)"
+        ]
+      },
+      "porcelain-soft": {
+        "role": "neutral",
+        "displayName": "Porcelain Soft",
+        "canonical": "oklch(96% 0.02 346)",
+        "tonalRamp": [
+          "oklch(24% 0.02 346)",
+          "oklch(38% 0.02 346)",
+          "oklch(54% 0.02 346)",
+          "oklch(68% 0.02 346)",
+          "oklch(82% 0.02 346)",
+          "oklch(90% 0.02 346)",
+          "oklch(96% 0.02 346)",
+          "oklch(99% 0.01 346)"
+        ]
+      },
+      "berry-console": {
+        "role": "neutral",
+        "displayName": "Berry Console",
+        "canonical": "oklch(19% 0.045 292)",
+        "tonalRamp": [
+          "oklch(12% 0.03 292)",
+          "oklch(19% 0.045 292)",
+          "oklch(28% 0.05 292)",
+          "oklch(39% 0.05 292)",
+          "oklch(52% 0.045 292)",
+          "oklch(68% 0.035 292)",
+          "oklch(84% 0.02 292)",
+          "oklch(95% 0.01 292)"
+        ]
+      },
+      "berry-chassis": {
+        "role": "neutral",
+        "displayName": "Berry Chassis",
+        "canonical": "oklch(22% 0.05 292)",
+        "tonalRamp": [
+          "oklch(14% 0.035 292)",
+          "oklch(22% 0.05 292)",
+          "oklch(31% 0.055 292)",
+          "oklch(42% 0.05 292)",
+          "oklch(56% 0.04 292)",
+          "oklch(72% 0.03 292)",
+          "oklch(86% 0.02 292)",
+          "oklch(95% 0.01 292)"
+        ]
+      },
+      "berry-screen": {
+        "role": "neutral",
+        "displayName": "Berry Screen",
+        "canonical": "oklch(18% 0.045 289)",
+        "tonalRamp": [
+          "oklch(12% 0.035 289)",
+          "oklch(18% 0.045 289)",
+          "oklch(27% 0.05 289)",
+          "oklch(38% 0.05 289)",
+          "oklch(52% 0.045 289)",
+          "oklch(68% 0.035 289)",
+          "oklch(84% 0.02 289)",
+          "oklch(95% 0.01 289)"
+        ]
+      },
+      "berry-muted": {
+        "role": "neutral",
+        "displayName": "Muted Plum",
+        "canonical": "oklch(41% 0.065 296)",
+        "tonalRamp": [
+          "oklch(22% 0.04 296)",
+          "oklch(32% 0.055 296)",
+          "oklch(41% 0.065 296)",
+          "oklch(53% 0.06 296)",
+          "oklch(65% 0.05 296)",
+          "oklch(78% 0.035 296)",
+          "oklch(88% 0.02 296)",
+          "oklch(96% 0.01 296)"
+        ]
+      },
+      "soda-cyan": {
+        "role": "secondary",
+        "displayName": "Soda Cyan",
+        "canonical": "oklch(60% 0.115 213)",
+        "tonalRamp": [
+          "oklch(24% 0.06 213)",
+          "oklch(35% 0.085 213)",
+          "oklch(48% 0.105 213)",
+          "oklch(60% 0.115 213)",
+          "oklch(72% 0.105 213)",
+          "oklch(83% 0.075 213)",
+          "oklch(91% 0.045 213)",
+          "oklch(97% 0.02 213)"
+        ]
+      },
+      "soda-mint": {
+        "role": "secondary",
+        "displayName": "Soda Mint",
+        "canonical": "oklch(93% 0.055 204)",
+        "tonalRamp": [
+          "oklch(28% 0.04 204)",
+          "oklch(40% 0.055 204)",
+          "oklch(54% 0.065 204)",
+          "oklch(68% 0.065 204)",
+          "oklch(80% 0.06 204)",
+          "oklch(88% 0.055 204)",
+          "oklch(93% 0.055 204)",
+          "oklch(97% 0.025 204)"
+        ]
+      },
+      "soda-ink": {
+        "role": "secondary",
+        "displayName": "Soda Ink",
+        "canonical": "oklch(51% 0.095 214)",
+        "tonalRamp": [
+          "oklch(24% 0.05 214)",
+          "oklch(34% 0.075 214)",
+          "oklch(43% 0.09 214)",
+          "oklch(51% 0.095 214)",
+          "oklch(64% 0.09 214)",
+          "oklch(76% 0.065 214)",
+          "oklch(88% 0.04 214)",
+          "oklch(96% 0.02 214)"
+        ]
+      },
+      "lemon-fizz": {
+        "role": "secondary",
+        "displayName": "Lemon Fizz",
+        "canonical": "oklch(84% 0.16 84)",
+        "tonalRamp": [
+          "oklch(32% 0.07 84)",
+          "oklch(44% 0.10 84)",
+          "oklch(58% 0.13 84)",
+          "oklch(71% 0.15 84)",
+          "oklch(84% 0.16 84)",
+          "oklch(89% 0.11 84)",
+          "oklch(94% 0.06 84)",
+          "oklch(98% 0.02 84)"
+        ]
+      },
+      "studio-void": {
+        "role": "neutral",
+        "displayName": "Studio Void",
+        "canonical": "oklch(16% 0.015 262)",
+        "tonalRamp": [
+          "oklch(12% 0.01 262)",
+          "oklch(16% 0.015 262)",
+          "oklch(24% 0.02 262)",
+          "oklch(35% 0.02 262)",
+          "oklch(48% 0.02 262)",
+          "oklch(64% 0.015 262)",
+          "oklch(82% 0.01 262)",
+          "oklch(95% 0.005 262)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Above-the-fold hero thesis statement only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section introductions across the showcase."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Cartridge titles, IDE headers, and sub-panels."
+      },
+      "body": { "displayName": "Body", "purpose": "Readable narrative paragraphs (48ch-65ch)." },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Code snippets, CLI pills, and tabular telemetry."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-toy",
+        "value": "0 3px 2px rgba(23, 17, 38, 0.18), 0 14px 28px rgba(23, 17, 38, 0.12)",
+        "purpose": "Resting tactile buttons, cartridges, and starter boxes."
+      },
+      {
+        "name": "shadow-console",
+        "value": "0 5px 4px rgba(11, 7, 20, 0.24), 0 22px 44px rgba(23, 17, 38, 0.22)",
+        "purpose": "Dark hardware console shells, Workbench bay, Studio IDE window, and Finale banner."
+      },
+      {
+        "name": "shadow-key",
+        "value": "0 2px 2px rgba(13, 9, 23, 0.65)",
+        "purpose": "Short physical key-travel shadow under console D-pad and action keys."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-smooth",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Spring-like overshoot-free travel for buttons, cartridges, and node pills."
+      }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "980px" },
+      { "name": "mobile", "value": "600px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main Candy Raspberry conversion trigger (e.g. Star on GitHub).",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z\"/></svg><span>Star on GitHub</span></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; font-family: 'Figtree', system-ui, sans-serif; font-weight: 700; font-size: 0.96rem; padding: 14px 22px; border-radius: 14px; border: 2px solid #171126; background: #be123c; color: #ffffff; cursor: pointer; box-shadow: 0 3px 2px rgba(23, 17, 38, 0.18), 0 14px 28px rgba(23, 17, 38, 0.12); transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease; } .ds-btn-primary:hover { background: #9f1239; transform: translateY(-2px); } .ds-btn-primary:focus-visible { outline: 3px solid #be123c; outline-offset: 3px; } .ds-btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 2px rgba(23, 17, 38, 0.22); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "High-contrast daylight porcelain button paired alongside Primary CTAs.",
+      "html": "<button class=\"ds-btn-secondary\">Get Mochi Studio</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; font-family: 'Figtree', system-ui, sans-serif; font-weight: 700; font-size: 0.96rem; padding: 14px 22px; border-radius: 14px; border: 2px solid #171126; background: #ffffff; color: #171126; cursor: pointer; box-shadow: 0 3px 2px rgba(23, 17, 38, 0.18), 0 14px 28px rgba(23, 17, 38, 0.12); transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease; } .ds-btn-secondary:hover { background: #fdebf2; transform: translateY(-2px); } .ds-btn-secondary:focus-visible { outline: 3px solid #be123c; outline-offset: 3px; } .ds-btn-secondary:active { transform: translateY(2px); box-shadow: 0 1px 2px rgba(23, 17, 38, 0.18); }"
+    },
+    {
+      "name": "Notched Game Cartridge",
+      "kind": "card",
+      "refersTo": "cartridge-tab",
+      "description": "Interactive game-pak tab plugged beside a dark Workbench bay.",
+      "html": "<button class=\"ds-cartridge\" aria-selected=\"true\"><span class=\"ds-cartridge-title\">Signals + useFrame</span><span class=\"ds-cartridge-desc\">60 FPS motion without tree re-renders</span></button>",
+      "css": ".ds-cartridge { position: relative; text-align: left; background: #ffffff; color: #171126; border: 2px solid #171126; border-radius: 16px; padding: 18px 18px 14px; font-family: 'Figtree', system-ui, sans-serif; cursor: pointer; box-shadow: 0 3px 2px rgba(23, 17, 38, 0.18), 0 14px 28px rgba(23, 17, 38, 0.12); transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease; } .ds-cartridge::before { content: ''; position: absolute; top: 7px; right: 14px; width: 34px; height: 5px; border-radius: 99px; background: rgba(23, 17, 38, 0.14); } .ds-cartridge[aria-selected='true'] { background: #171126; color: #fff7fa; transform: translateX(4px); } .ds-cartridge[aria-selected='true']::before { background: #f472b6; } .ds-cartridge:hover { border-color: #be123c; transform: translateX(4px); } .ds-cartridge:focus-visible { outline: 3px solid #be123c; outline-offset: 3px; } .ds-cartridge-title { display: block; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; } .ds-cartridge-desc { display: block; font-size: 0.88rem; opacity: 0.85; }"
+    },
+    {
+      "name": "Hardware Mode Switch",
+      "kind": "chip",
+      "refersTo": "sticker-badge",
+      "description": "Compact console toggle pill with rotating Lemon Fizz status pip.",
+      "html": "<button class=\"ds-hw-switch\" aria-pressed=\"true\"><span class=\"ds-pip\"></span>CRT</button>",
+      "css": ".ds-hw-switch { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid #fbcfe8; background: #be123c; color: #ffffff; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: all 140ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-hw-switch[aria-pressed='false'] { background: #231b38; border-color: #46376b; color: #e9d5ff; } .ds-pip { width: 7px; height: 7px; border-radius: 2px; background: #fbbf24; transform: rotate(45deg); } .ds-hw-switch[aria-pressed='false'] .ds-pip { background: #94a3b8; transform: none; } .ds-hw-switch:focus-visible { outline: 3px solid #be123c; outline-offset: 2px; }"
+    },
+    {
+      "name": "CLI Copy Pill",
+      "kind": "input",
+      "refersTo": "cli-pill",
+      "description": "One-click monospace starter command pill with Candy Raspberry keycap.",
+      "html": "<button class=\"ds-cli-copy\"><span>$ npx create-mochi-app my-game</span><span class=\"ds-cli-badge\">Copy</span></button>",
+      "css": ".ds-cli-copy { display: inline-flex; align-items: center; justify-content: space-between; gap: 14px; background: #171126; color: #fbcfe8; border: 2px solid #171126; border-radius: 14px; padding: 12px 16px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.82rem; cursor: pointer; box-shadow: 0 3px 2px rgba(23, 17, 38, 0.18), 0 14px 28px rgba(23, 17, 38, 0.12); transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-cli-copy:hover { transform: translateY(-2px); } .ds-cli-copy:active { transform: translateY(2px); box-shadow: 0 1px 2px rgba(23, 17, 38, 0.22); } .ds-cli-badge { background: #be123c; color: #ffffff; font-family: 'Figtree', system-ui, sans-serif; font-weight: 700; font-size: 0.78rem; padding: 5px 11px; border-radius: 8px; }"
+    },
+    {
+      "name": "Console Hardware Sticker",
+      "kind": "chip",
+      "refersTo": "sticker-badge",
+      "description": "Slightly tilted Soda Mint vinyl badge attached directly to hardware chrome.",
+      "html": "<span class=\"ds-console-sticker\">Playable TSX Demo</span>",
+      "css": ".ds-console-sticker { display: inline-block; background: #cffafe; color: #0e7490; border: 2px solid #171126; border-radius: 999px; padding: 5px 14px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 0.78rem; font-weight: 800; letter-spacing: -0.01em; transform: rotate(-2.5deg); box-shadow: 0 4px 10px rgba(23, 17, 38, 0.14); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Candy Pocket Console",
+    "overview": "MochiJS rejects both sterile corporate white SaaS pages and gloomy neon-purple cyberpunk dashboards. Every surface treats software like a joyful, precision-molded handheld game console resting on a sunlit sugar-porcelain craft mat: approachable enough that a React developer feels at home in three seconds, yet disciplined enough to frame 60 FPS Signals, shader canvases, and Studio node hierarchies cleanly.\n\nVisual hierarchy alternates deliberately between bright dotted Sugar Porcelain daylight for copy and prose and deep Berry Console stages (#171126 in interactive showcases, darkening to #0b0e14 in the desktop Studio workbench) where Mochi's Sakura Pink silhouette (#f472b6 / #fbcfe8) and Candy Crimson controls stand out immediately. Every surface carries crisp Berry Ink outlines, physical press-down button travel, and strict WCAG AA contrast without losing charm.",
+    "keyCharacteristics": [
+      "Tactile handheld hardware geometry mixed cleanly with crisp IDE chrome, never identical repeated card boxes.",
+      "Candy Primary reserved exclusively for interactive action buttons, active game cartridges, mascot cheeks, and primary conversion banners.",
+      "Self-hosted expressiveness: Bricolage Grotesque display energy paired with Figtree body legibility and JetBrains Mono strictly for code, CLI commands, and real-time Signal telemetry.",
+      "Mochi Mascot ownership: rounded pastel silhouette (#fdf2f8 highlight to #f472b6 base) with a crisp #171126 / #fff7fa contour, directional eyes, crimson blush, and squash-and-stretch spring physics."
+    ],
+    "rules": [
+      {
+        "name": "The Readable Candy Rule",
+        "body": "Bright Candy Crimson (#e11d48) owns pure strokes, stars, slider thumbs, and vector flourishes; any text over Crimson or Crimson text over Porcelain steps down in lightness to Candy Raspberry (#be123c) so contrast stays comfortably above 4.5:1.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signal Monospace Rule",
+        "body": "Reserve JetBrains Mono and phosphor colors strictly for actual TSX snippets, CLI pills, line numbers, and Signal telemetry (60 FPS, coordinates). Never set marketing labels, stickers, or section headings in monospace.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tight-Above, Even-Measure Rule",
+        "body": "Keep body paragraphs capped between 48ch and 54ch for Figtree proportions (<=75 rendered characters per line), apply text-wrap: pretty to eliminate single-word stragglers, and maintain generous 86px upper section spacing above headings while keeping intro gaps tighter (14px-34px).",
+        "section": "typography"
+      },
+      {
+        "name": "The Uniform Outline Rule",
+        "body": "Never apply thicker asymmetrical single-sided borders (such as a 6px border-bottom wedge) on rounded corners; keep stroke width uniform (2px-3px) around every curved perimeter and express pressable depth purely via blurred contact shadows and translateY travel.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Flat-Interior Rule",
+        "body": "Inside any hardware deck or IDE frame, divide sub-panes with dashed or solid 1.5px-2px divider lines rather than wrapping inner sections inside secondary rounded bordered cards.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep 4.5:1+ contrast everywhere by pairing white text exclusively with Candy Raspberry (#be123c) or darker Berry Ink surfaces (#171126), reserving bright #e11d48 for vectors, borders, particles, and icons.",
+      "Do author inline SVGs with rounded caps/joins (2.2px-2.6px stroke) for stars, arrows, and D-pad chevrons matching button icons cleanly.",
+      "Do keep frame-ticked HUD readouts (FPS, star counts, positions, speed labels) in font-variant-numeric: tabular-nums and maintain caret-color: #f472b6 inside dark text inputs.",
+      "Do preserve visual variety across sections (handheld console -> open cartridge bay -> framed IDE window -> open editorial + launcher -> finale banner).",
+      "Do keep reduced-motion fallbacks intact (transition-duration: 0.01ms inside prefers-reduced-motion)."
+    ],
+    "donts": [
+      "Don't add zero-offset colored neon shadows (box-shadow: 0 0 8px ...) or glow halos onto LED dots, badges, or dark containers.",
+      "Don't place kickers or eyebrows above headings, invent gradient-filled headlines, or use Unicode arrows/stars where SVG icons belong.",
+      "Don't nest bordered rounded cards inside outer bordered rounded cards; split interior workbenches cleanly with 1.5px-2px border dividers.",
+      "Don't hide top navigation links outright on mobile viewports (< 980px); reflow them into a compact header row.",
+      "Don't set marketing stickers, section labels, or hero headlines in monospace fonts."
+    ]
+  }
+}

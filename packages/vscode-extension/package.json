@@ -1,0 +1,53 @@
+{
+  "name": "mochi-vscode",
+  "displayName": "Mochi for VS Code",
+  "description": "Deep IDE integration for MochiJS: strongly typed @mochi/workspace hover previews, CodeLens, diagnostics, and Mochi Hub plugin explorer",
+  "version": "0.1.0",
+  "publisher": "mochijs",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [
+    "workspaceContains:mochi.config.ts"
+  ],
+  "main": "./dist/extension.cjs",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mochi.startDevServer",
+        "title": "Mochi: Start Dev Server"
+      },
+      {
+        "command": "mochi.regenerateWorkspaceTypes",
+        "title": "Mochi: Regenerate @mochi/workspace Types"
+      },
+      {
+        "command": "mochi.exploreHub",
+        "title": "Mochi: Explore Community Plugins (Mochi Hub)"
+      },
+      {
+        "command": "mochi.runDoctor",
+        "title": "Mochi: Run Project Doctor"
+      }
+    ]
+  },
+  "dependencies": {
+    "@mochi/hub": "workspace:*",
+    "@mochi/plugin-sdk": "workspace:*",
+    "@mochi/typegen": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.96.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "package:vsix": "node ../../scripts/package-vsix.mjs",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsup --watch"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@mochi/desktop",
+  "version": "0.1.0",
+  "description": "Mochi Studio Native Desktop Shell (Windows x64 binary, Windows installer, and bundled mochi CLI)",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/main.js",
+  "files": [
+    "dist",
+    "scripts",
+    "README.md"
+  ],
+  "dependencies": {
+    "@mochi/cli": "workspace:*",
+    "@mochi/plugin-sdk": "workspace:*",
+    "@mochi/studio": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "package:win": "node scripts/package-win.mjs"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1"
+  }
+}

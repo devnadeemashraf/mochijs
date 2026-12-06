@@ -1,0 +1,25 @@
+name: Community Plugin Submission
+description: Submit an npm-published MochiJS plugin for listing on Mochi Hub
+title: '[Plugin]: '
+labels: ['plugin-hub']
+body:
+  - type: input
+    id: package
+    attributes:
+      label: npm Package Name
+      placeholder: '@community/mochi-animated-text'
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Public Source Repository URL
+    validations:
+      required: true
+  - type: textarea
+    id: permissions
+    attributes:
+      label: Declared `mochi-plugin.json` Permissions
+      description: Explain why each permission is required.
+    validations:
+      required: true

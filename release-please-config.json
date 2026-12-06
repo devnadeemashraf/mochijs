@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "packages": {
+    ".": {
+      "release-type": "node",
+      "package-name": "mochijs-monorepo",
+      "changelog-path": "CHANGELOG.md",
+      "bump-minor-pre-major": true,
+      "bump-patch-for-minor-pre-major": true,
+      "extra-files": [
+        "packages/core/package.json",
+        "packages/plugin-sdk/package.json",
+        "packages/typegen/package.json",
+        "packages/hub/package.json",
+        "packages/eslint-plugin/package.json",
+        "packages/studio/package.json",
+        "packages/cli/package.json",
+        "packages/desktop/package.json",
+        "packages/create-mochi-app/package.json",
+        "packages/vscode-extension/package.json",
+        "packages/plugins/animated-text/package.json"
+      ]
+    }
+  }
+}

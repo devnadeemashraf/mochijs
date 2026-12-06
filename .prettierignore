@@ -1,0 +1,14 @@
+**/dist/**
+**/node_modules/**
+**/.mochi/**
+**/.gortex/**
+**/.impeccable/mocks/**
+**/.impeccable/review/**
+**/.impeccable/questions/**
+**/.impeccable/build/**
+**/.impeccable/hook.cache.json
+**/.impeccable/config.local.json
+pnpm-lock.yaml
+*.vsix
+.tmp-e2e/**
+

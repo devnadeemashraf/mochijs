@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devnadeemashraf.github.io/mochijs/sitemap.xml

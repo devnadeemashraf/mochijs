@@ -1,0 +1,132 @@
+html,
+body,
+#studio-root {
+  height: 100%;
+  margin: 0;
+}
+
+.radix-themes {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(236, 72, 153, 0.08), transparent 45%),
+    radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.07), transparent 45%), #0b0e14;
+}
+
+.mochi-template-card {
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    transform 140ms ease;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  text-align: left;
+  width: 100%;
+  background: rgba(15, 23, 42, 0.65);
+}
+
+.mochi-template-card:hover {
+  border-color: rgba(244, 114, 182, 0.55);
+  transform: translateY(-1px);
+}
+
+.mochi-template-card[data-selected='true'] {
+  border-color: var(--crimson-9);
+  background: rgba(225, 29, 72, 0.12);
+  box-shadow: 0 0 0 1px var(--crimson-9);
+}
+
+.mochi-stage-frame {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 10px;
+  background: #060913;
+  overflow: hidden;
+}
+
+.mochi-code-pre {
+  margin: 0;
+  padding: 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #e2e8f0;
+  overflow: auto;
+  background: rgba(9, 13, 22, 0.9);
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.mochi-file-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mochi-file-item:hover {
+  background: rgba(148, 163, 184, 0.1);
+}
+
+.mochi-file-item[data-active='true'] {
+  background: rgba(244, 114, 182, 0.14);
+  border-color: rgba(244, 114, 182, 0.35);
+}
+
+@keyframes mochiSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mochi-spin {
+  animation: mochiSpin 0.9s linear infinite;
+}
+
+.mochi-progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+}
+
+.mochi-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--crimson-9), #fb7185);
+  transition: width 180ms ease;
+}
+
+.mochi-tree-node {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 5px 8px;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.mochi-tree-node:hover {
+  background: rgba(148, 163, 184, 0.1);
+}
+
+.mochi-tree-node[data-selected='true'] {
+  background: rgba(225, 29, 72, 0.16);
+  border-color: rgba(244, 114, 182, 0.42);
+}
