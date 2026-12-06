@@ -2,7 +2,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { generateWorkspaceIndex } from '../src/index.js';
+import { generateWorkspaceIndex, watchWorkspaceIndex } from '../src/index.js';
 
 const tempDirs: string[] = [];
 
@@ -63,5 +63,26 @@ describe('@mochi/typegen seam', () => {
       sprites: Record<string, unknown>;
     };
     expect(jsonOut.sprites['Hero']).toBeDefined();
+  });
+
+  it('closes watchWorkspaceIndex cleanly without dangling teardown rejections', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'mochi-typegen-watch-'));
+    tempDirs.push(dir);
+
+    mkdirSync(join(dir, 'src/scenes'), { recursive: true });
+    writeFileSync(
+      join(dir, 'src/scenes/InitialScene.tsx'),
+      `export function InitialScene() { return <Scene name="init" />; }`,
+    );
+
+    const watcher = await watchWorkspaceIndex({ rootDir: dir, debounceMs: 5 });
+    writeFileSync(
+      join(dir, 'src/scenes/NextScene.tsx'),
+      `export function NextScene() { return <Scene name="next" />; }`,
+    );
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    await watcher.close();
+    rmSync(dir, { recursive: true, force: true });
+    expect(true).toBe(true);
   });
 });

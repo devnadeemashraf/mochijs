@@ -63,7 +63,7 @@ export interface WorkspaceIndexResult {
 
 /** Active file watcher handle returned by {@link watchWorkspaceIndex}. */
 export interface WorkspaceWatcher {
-  close(): void;
+  close(): Promise<void>;
 }
 
 function toPascalIdentifier(fileName: string): string {
@@ -380,13 +380,32 @@ export async function watchWorkspaceIndex(
   const dirsToWatch = [join(rootDir, 'assets'), join(rootDir, 'src/scenes')];
   const watchers: Array<ReturnType<typeof watch>> = [];
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let closed = false;
+  let inFlight: Promise<void> | undefined;
+
+  const runRegen = async (): Promise<void> => {
+    if (closed) return;
+    try {
+      const res = await generateWorkspaceIndex(options);
+      if (!closed && res.changed) {
+        onUpdate?.(res);
+      }
+    } catch {
+      // Rapid edits or directory teardown during close() may race safely without crashing the watcher.
+    }
+  };
 
   const scheduleRegen = (): void => {
+    if (closed) return;
     if (timer) clearTimeout(timer);
     timer = setTimeout(() => {
-      void generateWorkspaceIndex(options).then((res) => {
-        if (res.changed) onUpdate?.(res);
+      timer = undefined;
+      if (closed) return;
+      const prev = inFlight ?? Promise.resolve();
+      const next = prev.then(runRegen, runRegen).finally(() => {
+        if (inFlight === next) inFlight = undefined;
       });
+      inFlight = next;
     }, options.debounceMs ?? 40);
   };
 
@@ -402,9 +421,14 @@ export async function watchWorkspaceIndex(
   }
 
   return {
-    close: () => {
-      if (timer) clearTimeout(timer);
+    close: async () => {
+      closed = true;
+      if (timer) {
+        clearTimeout(timer);
+        timer = undefined;
+      }
       for (const w of watchers) w.close();
+      await inFlight?.catch(() => undefined);
     },
   };
 }

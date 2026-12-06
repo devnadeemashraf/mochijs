@@ -134,7 +134,7 @@ export async function startDevServer(options: {
     server,
     url,
     close: async () => {
-      watcher.close();
+      await watcher.close();
       await server.close();
     },
   };

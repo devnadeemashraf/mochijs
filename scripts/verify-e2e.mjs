@@ -139,6 +139,10 @@ async function main() {
     );
 
     // Verify VS Code extension VSIX packaging
+    const vscodePkg = JSON.parse(
+      readFileSync(join(REPO_ROOT, 'packages/vscode-extension/package.json'), 'utf8'),
+    );
+    const expectedVsix = `mochi-vscode-${vscodePkg.version}.vsix`;
     runCmd(
       process.execPath,
       [join(REPO_ROOT, 'scripts/package-vsix.mjs')],
@@ -146,8 +150,8 @@ async function main() {
       'Package mochi-vscode VSIX archive',
     );
     assert(
-      existsSync(join(REPO_ROOT, 'packages/vscode-extension/mochi-vscode-0.1.0.vsix')),
-      'Missing mochi-vscode-0.1.0.vsix',
+      existsSync(join(REPO_ROOT, 'packages/vscode-extension', expectedVsix)),
+      `Missing ${expectedVsix}`,
     );
 
     // 3. Verify compile-time @mochi/workspace safety catches typos
