@@ -1,6 +1,6 @@
 {
   "name": "@mochi/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MochiJS CLI — project scaffolding, Vite HMR dev server, typegen, Mochi Hub installer, MCP bridge, and diagnostics",
   "license": "MIT",
   "type": "module",
