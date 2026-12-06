@@ -8,7 +8,12 @@ export {
 } from './studio-adapter.js';
 export { findMonorepoRoot, stageLocalPackages } from './local-packages.js';
 export type { LocalPackageMapping } from './local-packages.js';
-export { createMochiVitePlugin, runProductionBuild, startDevServer } from './vite-plugin.js';
+export {
+  createMochiVitePlugin,
+  resolveCanonicalPath,
+  runProductionBuild,
+  startDevServer,
+} from './vite-plugin.js';
 export { installPluginInProject } from './commands/add.js';
 export type { InstallPluginOptions, InstallPluginResult } from './commands/add.js';
 export { runDoctor } from './commands/doctor.js';

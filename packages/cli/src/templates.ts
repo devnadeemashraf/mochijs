@@ -1,8 +1,9 @@
 import { MochiError, findClosestMatches } from '@mochi/plugin-sdk';
 import { generateWorkspaceIndex } from '@mochi/typegen';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { basename, join, resolve } from 'node:path';
+import { basename, join } from 'node:path';
 import { findMonorepoRoot, runPackageInstall, stageLocalPackages } from './local-packages.js';
+import { resolveCanonicalPath } from './vite-plugin.js';
 
 import {
   AVAILABLE_TEMPLATES,
@@ -88,7 +89,7 @@ export async function scaffoldProject(options: ScaffoldOptions): Promise<Scaffol
   }
 
   const template = templateRaw as TemplateId;
-  const projectDir = resolve(options.targetDir);
+  const projectDir = resolveCanonicalPath(options.targetDir);
   const projectName = sanitizePackageName(basename(projectDir));
 
   const monorepoRoot = findMonorepoRoot();

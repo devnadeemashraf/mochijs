@@ -11,8 +11,12 @@
   <a href="https://github.com/devnadeemashraf/mochijs/releases"><img src="https://img.shields.io/github/v/release/devnadeemashraf/mochijs?include_prereleases&style=flat-square&color=e11d48" alt="Release" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-f472b6?style=flat-square" alt="MIT License" /></a>
   <a href="./HANDBOOK.md"><img src="https://img.shields.io/badge/docs-Di%C3%A1taxis%20Handbook-0ea5e9?style=flat-square" alt="MochiJS Handbook" /></a>
+  <img src="https://img.shields.io/badge/status-early%20development-f472b6?style=flat-square" alt="Early Development" />
+  <a href="./CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributions-welcomed-10b981?style=flat-square" alt="Contributions Welcomed" /></a>
   <a href="https://github.com/devnadeemashraf/mochijs/stargazers"><img src="https://img.shields.io/github/stars/devnadeemashraf/mochijs?style=flat-square&color=fb7185" alt="Star on GitHub" /></a>
 </p>
+
+> **Early Development Notice:** MochiJS is actively evolving toward `v1.0.0`. APIs may sharpen as features mature—bug reports, starter templates, community plugins, and pull requests are **warmly welcomed**! See [CONTRIBUTING.md](./CONTRIBUTING.md) to get started.
 
 <p>
   <strong>If you understand JSX, props, and hooks, you already know how to build games in MochiJS. Creativity is the limit.</strong>

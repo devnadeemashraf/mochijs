@@ -1,6 +1,6 @@
 # MochiJS Product Handbook
 
-Welcome to the living documentation for **MochiJS**. Whenever features, templates, APIs, CLI flags, or Studio workflows change, update the Handbook alongside code cleanly so docs never drift.
+Welcome to the living documentation for **MochiJS** (**active early development** — bug reports, PRs, templates, and plugins are warmly welcomed in [CONTRIBUTING.md](./CONTRIBUTING.md)). Whenever features, templates, APIs, CLI flags, or Studio workflows change, update the Handbook alongside code cleanly so docs never drift.
 
 - **Full Handbook (Diátaxis Index):** [docs/handbook/README.md](./docs/handbook/README.md)
 - **Engineering Architecture & Reconciler Deep Dive:** [docs/architecture.md](./docs/architecture.md)

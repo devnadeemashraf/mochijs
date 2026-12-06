@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Fixed Windows 8.3 short-path (`~1`) expansion in `@mochi/cli` Vite dev/build & Studio adapter (`resolveCanonicalPath`) so CI & Windows users with short temp paths never hit Vite 403 restrictions; documented TypeScript `<7` compatibility bound in `.github/dependabot.yml`.
 - Interactive single-page Candy Pocket Console landing site (`site/`) with SEO metadata, playable Mochi stage, live JSX cartridges, Studio preview, and **Candy Pocket Console Design System** (`DESIGN.md` & `.impeccable/design.json`).
 - Automated GitHub Pages deployment workflow, Release Please SemVer automation, Dependabot updates, and community support/governance documentation.
 - Diátaxis Product Handbook (`HANDBOOK.md` and `docs/handbook/README.md`) covering tutorials, how-to guides, architecture explanations, and complete API/CLI references.

@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { startStudioServer, type StudioOpenEditorOptions } from '@mochi/studio';
-import { createCliStudioWorkspacePort } from '../src/index.js';
+import { createCliStudioWorkspacePort, resolveCanonicalPath } from '../src/index.js';
 
 const tempDirs: string[] = [];
 
@@ -143,6 +143,21 @@ describe('@mochi/cli + @mochi/studio integration seams', () => {
       });
     } finally {
       await studio.close();
+    }
+  });
+
+  it('expands Windows 8.3 short paths so Vite fs.allow never rejects temp workspaces', () => {
+    const baseTmp = resolveCanonicalPath(tmpdir());
+    expect(baseTmp.includes('~')).toBe(false);
+
+    if (process.platform === 'win32' && existsSync('C:\\PROGRA~1')) {
+      const expanded = resolveCanonicalPath('C:\\PROGRA~1');
+      expect(expanded.includes('~')).toBe(false);
+      expect(expanded.toLowerCase()).toContain('program files');
+
+      const nestedUncreated = resolveCanonicalPath(join('C:\\PROGRA~1', 'mochi-virtual-sub'));
+      expect(nestedUncreated.includes('~')).toBe(false);
+      expect(nestedUncreated.toLowerCase()).toContain('program files');
     }
   });
 });

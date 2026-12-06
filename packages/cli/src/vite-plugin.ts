@@ -1,12 +1,39 @@
 import { LocalCatalogAdapter } from '@mochi/hub';
 import { generateWorkspaceIndex, watchWorkspaceIndex } from '@mochi/typegen';
-import { cpSync, existsSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { cpSync, existsSync, readFileSync, realpathSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
 import { type Plugin, type ViteDevServer, build as viteBuild, createServer } from 'vite';
+
+/**
+ * Resolves a canonical OS path with native realpath expansion on existing ancestors
+ * so Windows 8.3 short paths (e.g. `RUNNER~1`) never break Vite's strict `~` guard.
+ */
+export function resolveCanonicalPath(targetPath: string): string {
+  let current = resolve(targetPath);
+  const trailingSegments: string[] = [];
+
+  while (!existsSync(current)) {
+    const parent = dirname(current);
+    if (parent === current) {
+      return resolve(targetPath);
+    }
+    trailingSegments.unshift(basename(current));
+    current = parent;
+  }
+
+  let canonicalBase = current;
+  try {
+    canonicalBase = realpathSync.native(current);
+  } catch {
+    canonicalBase = current;
+  }
+
+  return trailingSegments.length > 0 ? join(canonicalBase, ...trailingSegments) : canonicalBase;
+}
 
 /** Vite plugin integrating `@mochi/workspace`, JSX transform, asset copying, and dev hub endpoints. */
 export function createMochiVitePlugin(rootDir: string): Plugin {
-  const absRoot = resolve(rootDir);
+  const absRoot = resolveCanonicalPath(rootDir);
   const workspaceTsPath = join(absRoot, '.mochi/workspace.ts');
   const workspaceJsonPath = join(absRoot, '.mochi/workspace.json');
   let outDir = 'dist';
@@ -71,7 +98,7 @@ export async function startDevServer(options: {
   silent?: boolean;
   onLog?: (line: string) => void;
 }): Promise<{ server: ViteDevServer; url: string; close: () => Promise<void> }> {
-  const rootDir = resolve(options.rootDir);
+  const rootDir = resolveCanonicalPath(options.rootDir);
   const initialTypegen = await generateWorkspaceIndex({ rootDir });
   const initMsg = `[mochi] Indexed workspace in ${initialTypegen.durationMs}ms (.mochi/workspace.ts)`;
   if (options.silent) options.onLog?.(initMsg);
@@ -116,7 +143,7 @@ export async function runProductionBuild(
   rootDir: string,
   options: { readonly silent?: boolean } = {},
 ): Promise<void> {
-  const absRoot = resolve(rootDir);
+  const absRoot = resolveCanonicalPath(rootDir);
   await generateWorkspaceIndex({ rootDir: absRoot });
   await viteBuild({
     root: absRoot,

@@ -30,7 +30,7 @@ import { findMonorepoRoot } from './local-packages.js';
 import { inspectProjectGameHierarchy } from './scene-hierarchy.js';
 import { scaffoldProject } from './templates.js';
 import { TEMPLATE_STUDIO_META } from './templates/index.js';
-import { runProductionBuild, startDevServer } from './vite-plugin.js';
+import { runProductionBuild, resolveCanonicalPath, startDevServer } from './vite-plugin.js';
 
 /** Signature accepted by injectable editor launchers for testing without popping GUI windows. */
 export type EditorLauncherFn = (
@@ -365,7 +365,7 @@ async function defaultPickDirectory(
 export function createCliStudioWorkspacePort(
   adapterOptions: CliStudioAdapterOptions = {},
 ): StudioWorkspacePort {
-  const defaultRoot = resolve(
+  const defaultRoot = resolveCanonicalPath(
     adapterOptions.defaultWorkspacesRoot ?? join(homedir(), 'mochi-projects'),
   );
   const editorLauncher = adapterOptions.editorLauncher ?? defaultOpenInVsCode;
@@ -388,9 +388,9 @@ export function createCliStudioWorkspacePort(
       input: StudioCreateProjectInput,
       onProgress?: StudioProgressReporter,
     ): Promise<StudioProjectSummary> {
-      const parent = resolve(input.parentDir ?? defaultRoot);
+      const parent = resolveCanonicalPath(input.parentDir ?? defaultRoot);
       const targetDir = input.targetDir
-        ? resolve(input.targetDir)
+        ? resolveCanonicalPath(input.targetDir)
         : join(parent, sanitizeFolderName(input.name));
       const res = await scaffoldProject({
         targetDir,
@@ -401,11 +401,12 @@ export function createCliStudioWorkspacePort(
         packageManager: input.packageManager ?? 'npm',
         ...(onProgress ? { onProgress } : {}),
       });
+      const canonicalProjectDir = resolveCanonicalPath(res.projectDir);
       const now = new Date().toISOString();
       return {
-        id: buildStudioProjectId(res.projectDir, res.projectName),
+        id: buildStudioProjectId(canonicalProjectDir, res.projectName),
         name: res.projectName,
-        projectDir: res.projectDir,
+        projectDir: canonicalProjectDir,
         template: res.template,
         createdAt: now,
         lastOpenedAt: now,
@@ -413,7 +414,7 @@ export function createCliStudioWorkspacePort(
     },
 
     async inspectProjectMetadata(projectDirInput: string): Promise<StudioProjectSummary> {
-      const projectDir = resolve(projectDirInput);
+      const projectDir = resolveCanonicalPath(projectDirInput);
       const configPath = join(projectDir, 'mochi.config.ts');
       if (!existsSync(configPath)) {
         throw new MochiError({
@@ -495,9 +496,10 @@ export function createCliStudioWorkspacePort(
     },
 
     async startRuntime(
-      projectDir: string,
+      projectDirInput: string,
       onLog: (line: string) => void,
     ): Promise<StudioProjectRuntimeHandle> {
+      const projectDir = resolveCanonicalPath(projectDirInput);
       const dev = await startDevServer({
         rootDir: projectDir,
         port: 0,
