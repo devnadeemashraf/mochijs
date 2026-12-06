@@ -1,6 +1,6 @@
 {
   "name": "@mochi/eslint-plugin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "ESLint rules enforcing MochiJS structural vs transient frame state invariants",
   "license": "MIT",
   "type": "module",

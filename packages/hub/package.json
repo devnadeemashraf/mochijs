@@ -1,6 +1,6 @@
 {
   "name": "@mochi/hub",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Mochi Hub plugin discovery, permission auditing, and installation resolver",
   "license": "MIT",
   "type": "module",

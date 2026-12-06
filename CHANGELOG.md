@@ -4,6 +4,14 @@ All notable changes to **MochiJS** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2](https://github.com/devnadeemashraf/mochijs/compare/v0.1.1...v0.1.2) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps,ci:** upgrade toolchain to Vite 8, Vitest 5, ESLint 10, TS 6 and Node 24 actions ([8b54826](https://github.com/devnadeemashraf/mochijs/commit/8b5482632bbfd658f28ba5fa881ca567135719f3))
+* **e2e,typegen:** read VSIX version dynamically and await watcher teardown ([b2d6bac](https://github.com/devnadeemashraf/mochijs/commit/b2d6bac7ea9c1d009506c9cfab74d3f9fd7a8fd7))
+
 ## [0.1.1](https://github.com/devnadeemashraf/mochijs/compare/v0.1.0...v0.1.1) (2026-12-06)
 
 

@@ -2,7 +2,7 @@
   "name": "mochi-vscode",
   "displayName": "Mochi for VS Code",
   "description": "Deep IDE integration for MochiJS: strongly typed @mochi/workspace hover previews, CodeLens, diagnostics, and Mochi Hub plugin explorer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "mochijs",
   "license": "MIT",
   "engines": {
