@@ -77,8 +77,14 @@ describe('@mochi/cli + @mochi/studio integration seams', () => {
       };
 
       if (sseReader) {
-        const chunk = await sseReader.read();
-        const text = chunk.value ? Buffer.from(chunk.value).toString('utf8') : '';
+        // One read may hold only the ": connected" comment, so read on until the event arrives.
+        const decoder = new TextDecoder();
+        let text = '';
+        while (!text.includes('event: progress')) {
+          const { done, value } = await sseReader.read();
+          if (done) break;
+          text += decoder.decode(value, { stream: true });
+        }
         expect(text).toContain('event: progress');
         sseAbort.abort();
       }
