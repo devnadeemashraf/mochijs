@@ -42,7 +42,7 @@
     "@mochi/typegen": "workspace:*"
   },
   "devDependencies": {
-    "@types/vscode": "^1.96.0"
+    "@types/vscode": "^1.150.0"
   },
   "scripts": {
     "build": "tsup",
